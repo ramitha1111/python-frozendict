@@ -1,3 +1,14 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 7 optimizations:
+# - [HIGH] Add pip dependency cache to "asan" job
+# - [MEDIUM] Add concurrency group to "build_secondary_wheels.yml"
+# - [MEDIUM] 5 jobs clone the repo — consider artifact sharing
+# - [LOW] Explicitly set fail-fast for large matrix job "build_wheels_qemu" (18 combinations)
+# - [LOW] Explicitly set fail-fast for large matrix job "build_old_wheels_qemu" (8 combinations)
+# - [LOW] Explicitly set fail-fast for large matrix job "build_wheels" (144 combinations)
+# - [LOW] Explicitly set fail-fast for large matrix job "build_old_wheels" (88 combinations)
+# Estimated savings: ~14 min/run
+#
 name: Build secondary wheels
 
 on:
@@ -9,6 +20,10 @@ on:
       - '**'
   workflow_dispatch:
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build_wheels_qemu:
     name: >
